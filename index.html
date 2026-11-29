@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VTS HUB · Verbum Tech Solution</title>
+<style>
+:root{--n1:#0a0a0a;--n2:#141414;--or:#f97316;--au:#d4af37;--au2:#f5c05a;--bl:#f5f5f0;--mut:#9a9a92;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--n1);color:var(--bl);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+body::before{content:"";position:fixed;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(var(--au2),var(--au) 50%,transparent);opacity:.55;animation:fil 6s ease-in-out infinite alternate}
+@keyframes fil{to{opacity:.15}}
+main{max-width:720px;margin:0 auto;padding:0 20px 48px 48px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);margin:28px 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--au2)}
+.lead{color:var(--mut);max-width:34ch;margin-bottom:22px}
+.q{font-family:Georgia,serif;font-size:1.15rem;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--bl);background:var(--n2);border:1px solid #2a2a2a;border-radius:999px;padding:10px 15px;cursor:pointer;transition:.2s}
+button:hover,button[aria-pressed=true]{border-color:var(--or);background:#1f140b;color:var(--au2)}
+button:focus-visible{outline:2px solid var(--au2);outline-offset:2px}
+.stage{position:relative;margin:18px -8px 0 -8px;aspect-ratio:1/1;max-height:520px}
+canvas{width:100%;height:100%;display:block;touch-action:manipulation}
+#res{background:var(--n2);border-left:3px solid var(--or);border-radius:4px;padding:18px;margin-top:8px;min-height:120px}
+#res h2{font-size:1.35rem;margin-bottom:10px}
+.m{padding:10px 0;border-top:1px solid #262626}
+.m b{color:var(--au2);font-weight:600}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid var(--au);color:var(--au2);margin-left:6px;vertical-align:middle}
+.tag.p{border-color:#666;color:var(--mut)}
+.note{color:var(--mut);font-size:.85rem;margin-top:12px}
+section{margin-top:44px}
+section h2{font-size:1.6rem;margin-bottom:12px}
+.lv{display:grid;gap:8px;margin-top:10px}
+.lv div{padding:10px 14px;background:var(--n2);border-radius:4px;border-left:3px solid var(--au);font-size:.95rem}
+.lv div:nth-child(2){border-color:var(--or)}
+.lv div:nth-child(3){border-color:var(--bl)}
+.lv div:nth-child(4){border-color:#666}
+.lv div:nth-child(5){border-color:#c0392b}
+.cta{margin-top:40px;padding:26px 20px;background:linear-gradient(135deg,#1f140b,var(--n2));border:1px solid var(--au);border-radius:6px}
+.cta h2{font-size:1.7rem}
+.cta a{display:inline-block;margin-top:14px;background:var(--or);color:#0a0a0a;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.cta a:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+footer{margin-top:28px;color:var(--mut);font-size:.8rem}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tu negocio no tiene que crecer <span>aislado.</span></h1>
+<p class="lead">VTS HUB conecta negocios, personas, información y proyectos. Toca lo que necesitas y mira cómo se tiende el hilo.</p>
+
+<p class="q">¿Qué buscas, qué necesitas o qué quieres ofrecer?</p>
+<div class="chips" id="chips" role="group" aria-label="Necesidades"></div>
+
+<div class="stage"><canvas id="c" aria-label="Mapa de conexiones de VTS HUB"></canvas></div>
+
+<div id="res" aria-live="polite"><h2>Elige una necesidad</h2><p class="note">Cada búsqueda enciende varios nodos a la vez: eso es una red, no un directorio.</p></div>
+
+<section>
+<h2>Cada dato dice cuánto confiar en él</h2>
+<div class="lv">
+<div><b>Declarado</b> · lo dijo el negocio</div>
+<div><b>Documentado</b> · existe una fuente</div>
+<div><b>Verificado</b> · se comprobó con un método registrado</div>
+<div><b>Pendiente</b> · falta información</div>
+<div><b>En conflicto</b> · las fuentes se contradicen</div>
+</div>
+<p class="note">Sin empresas inventadas ni datos ajenos recogidos a ciegas: solo información pública, aportada o autorizada.</p>
+</section>
+
+<div class="cta">
+<h2>Quiero que mi negocio aparezca aquí</h2>
+<p class="lead" style="margin:8px 0 0">Escríbenos y creamos tu ficha en VTS HUB.</p>
+<a href="https://wa.me/5359681678">Escribir por WhatsApp</a>
+</div>
+<footer>Verbum Tech Solution · verbumtechsolution@gmail.com<br>Prototipo: los ejemplos del mapa son de muestra y están marcados como tales.</footer>
+</main>
+
+<script>
+const NODES=["Empresas","Personas","Conexiones","Información","Proyectos","Academia","Oportunidades"];
+const NEEDS=[
+{t:"Busco clientes",n:[0,2,6],r:[[0,"Tu ficha visible con productos y zona","Declarado"],[2,"Negocios que buscan lo que ofreces","Pendiente"],[6,"Oportunidades publicadas esta semana","Pendiente"]]},
+{t:"Necesito un proveedor",n:[0,2,3],r:[[0,"Proveedores del sector filtrados por zona","Declarado"],[3,"Referencias y precios de mercado","Documentado"],[2,"Contacto directo, con seguimiento humano","Pendiente"]]},
+{t:"Quiero estar en Internet",n:[0,5,4],r:[[5,"Taller corto: tu primer catálogo digital","Pendiente"],[4,"Proyecto de sitio o catálogo con VTS","Pendiente"],[0,"Tu ficha estándar, lista para compartir","Declarado"]]},
+{t:"Busco un socio",n:[1,2,4],r:[[1,"Perfiles que ofrecen lo que te falta","Declarado"],[2,"Alianzas de interés cruzadas con las tuyas","Pendiente"],[4,"Proyectos que buscan colaborador","Pendiente"]]},
+{t:"Quiero aprender",n:[5,3,1],r:[[5,"Cursos cortos para MIPYMES","Pendiente"],[3,"Fuentes y recursos del sector","Documentado"],[1,"Mentores y especialistas","Declarado"]]},
+{t:"Necesito información del sector",n:[3,0,6],r:[[3,"Directorios, normas y fuentes con fecha","Documentado"],[0,"Quién opera en tu sector","Declarado"],[6,"Huecos de mercado detectados","Pendiente"]]}
+];
+const chips=document.getElementById("chips"),res=document.getElementById("res");
+let act=[];
+NEEDS.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o.t;b.setAttribute("aria-pressed","false");b.onclick=()=>pick(i,b);chips.appendChild(b)});
+function pick(i,b){
+ chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));
+ b.setAttribute("aria-pressed","true");
+ const o=NEEDS[i];act=o.n;
+ res.innerHTML="<h2>"+o.t+"</h2>"+o.r.map(r=>'<div class="m"><b>'+NODES[r[0]]+'</b><span class="tag'+(r[2]=="Pendiente"?" p":"")+'">'+r[2]+'</span><br>'+r[1]+'</div>').join("")+'<p class="note">Ejemplo de muestra, no son empresas reales.</p>';
+ if(reduce)draw(performance.now());
+}
+const cv=document.getElementById("c"),cx=cv.getContext("2d");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,D=Math.min(devicePixelRatio||1,2);
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
+addEventListener("resize",()=>{size();draw(performance.now())});size();
+function pos(i,t){const a=i/7*Math.PI*2-Math.PI/2+t*.00006,R=Math.min(W,H)*.36;return[W/2+Math.cos(a)*R,H/2+Math.sin(a)*R*.95]}
+function draw(t){
+ cx.clearRect(0,0,W,H);
+ const P=NODES.map((_,i)=>pos(i,reduce?0:t)),c=[W/2,H/2];
+ P.forEach((p,i)=>{cx.strokeStyle="rgba(212,175,55,.18)";cx.lineWidth=1;cx.beginPath();cx.moveTo(c[0],c[1]);cx.lineTo(p[0],p[1]);cx.stroke()});
+ for(let a=0;a<act.length;a++)for(let b=a+1;b<act.length;b++){
+  const p=P[act[a]],q=P[act[b]];
+  cx.strokeStyle="#f5c05a";cx.lineWidth=2;cx.shadowColor="#f97316";cx.shadowBlur=14;
+  cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();cx.shadowBlur=0;
+  const k=((t*.0008+a*.3+b*.2)%1);
+  cx.fillStyle="#f5f5f0";cx.beginPath();cx.arc(p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,3,0,7);cx.fill();
+ }
+ act.forEach(i=>{const p=P[i];cx.strokeStyle="#f5c05a";cx.lineWidth=1;cx.beginPath();cx.moveTo(c[0],c[1]);cx.lineTo(p[0],p[1]);cx.stroke()});
+ P.forEach((p,i)=>{
+  const on=act.includes(i);
+  cx.beginPath();cx.arc(p[0],p[1],on?9:6,0,7);cx.fillStyle=on?"#f97316":"#d4af37";
+  cx.shadowColor=on?"#f97316":"transparent";cx.shadowBlur=on?18:0;cx.fill();cx.shadowBlur=0;
+  cx.fillStyle=on?"#f5f5f0":"#9a9a92";cx.font=(on?"600 ":"")+"13px Inter,system-ui,sans-serif";cx.textAlign="center";
+  cx.fillText(NODES[i],p[0],p[1]+(p[1]>H/2?26:-16));
+ });
+ const g=cx.createRadialGradient(c[0],c[1],2,c[0],c[1],34);g.addColorStop(0,"#f5c05a");g.addColorStop(1,"rgba(249,115,22,0)");
+ cx.fillStyle=g;cx.beginPath();cx.arc(c[0],c[1],34,0,7);cx.fill();
+ cx.fillStyle="#0a0a0a";cx.font="700 13px Georgia,serif";cx.textAlign="center";cx.fillText("VTS",c[0],c[1]+4);
+ if(!reduce)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
